@@ -1,13 +1,10 @@
 name: 手動デプロイ
 on:
-  workflow_dispatch:   # Actionsタブのボタンを押したときだけ公開
+  workflow_dispatch:   # ボタンを押したときだけ公開
 permissions:
   contents: read
   pages: write
   id-token: write
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
