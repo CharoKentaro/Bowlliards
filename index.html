@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b170c">
+<title>BOWLARD SCORE</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<main>
+  <header>
+    <h1>🎱 BOWLARD</h1>
+    <button id="helpBtn" class="tool" aria-expanded="false" aria-controls="help">？</button>
+    <button id="undoBtn" class="tool">↩ 戻す</button>
+    <button id="setBtn" class="tool" aria-label="設定">⚙</button>
+  </header>
+
+  <section id="help" class="panel" hidden>
+    <h2>使い方</h2>
+    <ol>
+      <li>⚙で人数・名前・目標点を決めて「新しい試合を始める」。</li>
+      <li>1イニング終わるたびに、<b>そのイニングで入れた球の数</b>をタップします。</li>
+      <li>まちがえたら「↩ 戻す」。何手でも戻せます。</li>
+    </ol>
+    <p>2人のときは、1フレームごとに自動で交代します。</p>
+    <p>大きい点数は「確定点」です。ストライクやスペアの点は、次のイニングが終わってから足されます。</p>
+    <h2>記号</h2>
+    <dl>
+      <dt>X</dt><dd>ストライク：1回目で10個全部。10点＋次の2イニング分</dd>
+      <dt>/</dt><dd>スペア：2回目で残り全部。10点＋次の1イニング分</dd>
+      <dt>−</dt><dd>0個</dd>
+    </dl>
+    <h2>ルール</h2>
+    <ul>
+      <li>的球は1〜10番の10個。順番は自由。10フレームで、各フレームは2イニングまで。</li>
+      <li>ラックの頂点は、フレームと同じ番号の球です。</li>
+      <li>ブレイクはキッチンから、頂点の球に最初に当てます。ブレイクで入った球も得点です。ファウルがなければ、入らなくても1イニング目は続きます。</li>
+      <li>ブレイク以外は、球とポケットを宣言します。一緒に入った球も得点です。</li>
+      <li>ミスかファウルでイニング終了。ファウルのショットで入った球は数えません。</li>
+      <li>1回目がスクラッチなら、手球をキッチンに置き、キッチンの外の球を狙います。</li>
+      <li>10フレーム目は、ストライクなら2回、スペアなら1回追加。10個取り切ったら組み直し、残ったら続きから撞きます。</li>
+    </ul>
+    <p>日本のNBA規定をもとにしています。追加分の組み直し方は、仲間内の決まりがあれば合わせてください。</p>
+  </section>
+
+  <section id="scores"></section>
+
+  <section class="panel">
+    <p id="turn"></p>
+    <p id="guide"></p>
+    <div id="pad"></div>
+  </section>
+
+  <div id="sheets"></div>
+</main>
+
+<dialog id="settings">
+  <h2>設定</h2>
+  <label>人数<select id="mode"><option value="1">1人（目標に挑戦）</option><option value="2">2人（点数を競う）</option></select></label>
+  <label>プレイヤー1<input id="name0" maxlength="12"></label>
+  <div id="two">
+    <label>プレイヤー2<input id="name1" maxlength="12"></label>
+    <label>先攻<select id="first"><option value="0">プレイヤー1</option><option value="1">プレイヤー2</option></select></label>
+  </div>
+  <label>目標点数（空欄はなし）<input id="target" type="number" inputmode="numeric" min="1" max="300"></label>
+  <div id="presets"></div>
+  <button id="newBtn" class="big">新しい試合を始める</button>
+  <button id="keepBtn">名前と目標点だけ変える（試合は続ける）</button>
+  <button id="closeBtn">閉じる</button>
+</dialog>
+
+<div id="win" role="dialog" aria-label="お祝い" hidden>
+  <div class="card">
+    <p class="congrats"></p>
+    <p class="winner"></p>
+    <p id="final"></p>
+    <button id="contBtn" class="big">続ける</button>
+    <button id="againBtn" class="big">もう1ゲーム</button>
+    <button id="winUndo">↩ 1手戻す</button>
+    <button id="winClose">閉じてスコアを見る</button>
+  </div>
+</div>
+
+<script src="score.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
